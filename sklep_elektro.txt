@@ -26,4 +26,13 @@ SELECT id_zamowienia, id_produktu, ilosc, cena_jednostkowa, rabat_proc, ROUND(il
 SELECT YEAR(data_zamowienia), id_zamowienia FROM `zamowienia` ORDER BY year(data_zamowienia) DESC;
 SELECT imie, nazwisko, data_urodzenia, TIMESTAMPDIFF(year, data_urodzenia, '2026-11-23') as wiek froM `klienci` WHERE  TIMESTAMPDIFF(year, data_urodzenia, '2026-11-23') > 65 ORDER by wiek desc;
 SELECT metoda_platnosci,  ROUND(AVG(DATEDIFF(data_wysylki, data_zamowienia)), 2) AS sredni_czas FROM `zamowienia` WHERE data_wysylki IS not null GROUP BY metoda_platnosci ;
-
+SELECT id_zamowienia, DATE_FORMAT(data_zamowienia, '%d.%m.%Y %H:%i') AS data_zamowienia, status FROM zamowienia WHERE data_zamowienia >= '2026-11-01 00:00:00' AND data_zamowienia < '2026-12-01 00:00:00' ORDER BY data_zamowienia ASC;
+SELECT ELT(WEEKDAY(data_zamowienia) + 1, 'Poniedziałek', 'Wtorek', 'Środa', 'Czwartek', 'Piątek', 'Sobota', 'Niedziela') AS dzien_tygodnia,COUNT(*) AS liczba_zamowien FROM zamowienia GROUP BY WEEKDAY(data_zamowienia), dzien_tygodnia ORDER BY WEEKDAY(data_zamowienia) ASC;
+SELECT COUNT(*) AS liczba_zamowien FROM zamowienia WHERE DAYOFWEEK(data_zamowienia) IN (1, 7)AND TIME(data_zamowienia) > '20:00:00';
+SELECT id_zamowienia, data_dostarczenia, DATE_ADD(data_dostarczenia, INTERVAL 14 DAY) AS termin_zwrotu FROM zamowienia WHERE data_dostarczenia >= '2026-10-01' AND data_dostarczenia < '2026-11-01';
+SELECT YEAR(data_zamowienia) AS rok, QUARTER(data_zamowienia) AS kwartal, COUNT(*) AS liczba_zamowien FROM zamowienia GROUP BY YEAR(data_zamowienia), QUARTER(data_zamowienia) ORDER BY rok ASC, kwartal ASC;
+SELECT * FROM klienci WHERE DAY(data_rejestracji) = DAY(LAST_DAY(data_rejestracji));
+SELECT id_zamowienia, status, data_zamowienia, TIMESTAMPDIFF(HOUR, data_zamowienia, '2026-11-23 12:00:00') AS liczba_godzin_oczekiwania FROM zamowienia WHERE status IN ('nowe', 'oplacone') AND TIMESTAMPDIFF(HOUR, data_zamowienia, '2026-11-23 12:00:00') > 24 ORDER BY liczba_godzin_oczekiwania DESC;
+SELECT imie, nazwisko, data_zatrudnienia, CONCAT(TIMESTAMPDIFF(YEAR, data_zatrudnienia, '2026-11-23'), ' lat, ',TIMESTAMPDIFF(MONTH, data_zatrudnienia, '2026-11-23') % 12, ' mies.') AS staz_pracy FROM pracownicy ORDER BY TIMESTAMPDIFF(MONTH, data_zatrudnienia, '2026-11-23') DESC, data_zatrudnienia ASC;
+SELECT imie, nazwisko, DAY(data_urodzenia) AS dzien_urodzin, YEAR(data_urodzenia) AS rok_urodzenia FROM klienci WHERE MONTH(data_urodzenia) = 11 ORDER BY dzien_urodzin ASC;
+SELECT MONTH(data_zamowienia) AS miesiac, COUNT(*) AS liczba_zamowien FROM zamowienia WHERE data_zamowienia >= '2025-01-01' AND data_zamowienia < '2026-01-01' GROUP BY MONTH(data_zamowienia) ORDER BY miesiac ASC;
