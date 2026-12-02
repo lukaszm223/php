@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Document</title>
+</head>
+<body>
+    
+    <header>
+        <h1>Lista Zadań</h1>
+        <hr>
+    </header>
+
+    <section>
+        <form>
+            <label for="zadanie">Dodaj Zadanie</label>
+            <input type="text" id="zadanie">
+            <button type="button" id="przycisk">Dodaj</button>
+        </form> 
+    </section>
+
+    <main>
+        <div id="statystyki">
+            <span>Wszystkie: <strong id="liczba-wszystkich">0</strong></span>
+            <span>Wykonane: <strong id="liczba-wykonanych">0</strong></span>
+            <span>Niewykonane: <strong id="liczba-niewykonanych">0</strong></span>
+        </div>
+        <ul id="lista">
+
+        </ul>
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
