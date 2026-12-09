@@ -1,0 +1,3 @@
+SELECT (id, imie, nazwisko) FROM 'personel' WHERE status = 'policjant';
+SELECT (typ, COUNT(*)) FROM pojazdy GROUP BY typ;
+SELECT personel.id, personel.nazwisko FROM personel LEFT JOIN rejestr ON personel.id = rejestr.id_personel WHERE rejestr.id_personel IS NULL;

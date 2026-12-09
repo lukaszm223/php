@@ -13,38 +13,49 @@
     <main>
         <section class="lewy">
             <h2>Personel</h2>
-            <form action="skrypt1.php" method="POST">
-                <label for="Policjant">
-                    <input name="policjant" id="policjant" type="radio" placeholder="policjant">
-                </label>
-                <label for="Ratownik">
-                    <input type="radio" name="ratownik" id="ratownik" placeholder="ratownik">
-                </label>
-                <button>Pokaż</button>
-
+            <form method="post">
+                <input type="radio" name="status" id="policjant" value="policjant" checked>
+                <label for="policjant">Policjant</label>
+                <input type="radio" name="status" id="ratownik" value="ratownik">
+                <label for="ratownik">Ratownik</label>
+                <button type="submit">Pokaż</button>
             </form>
-            <table>
-                <tr>
-                    <th>Id</th>
-                    <th>Imie</th>
-                    <th>Nazwisko</th>
-                </tr>
-                <tr>
-                    <!--skrypt1-->
-                </tr>
-            </table>
+            <?php
+            $conn = mysqli_connect('localhost', 'root', '', 'portalzgloszen');
+            $status = 'policjant';
+                if (isset($_POST['status']) && $_POST['status'] === 'ratownik') {
+                    $status = 'ratownik';
+            }
+            echo "<h3>Wybrano opcję: $status</h3>";
+                $wynik = mysqli_query($conn, "SELECT id, imie, nazwisko FROM personel WHERE status = '$status'");
+            echo "<table>";
+            echo "<tr><th>Id</th><th>Imię</th><th>Nazwisko</th></tr>";
+                while ($wiersz = mysqli_fetch_array($wynik)) {
+                    echo"<tr>
+                            <td>$wiersz[0]</td>
+                            <td>$wiersz[1]</td>
+                            <td>$wiersz[2]</td>
+                        </tr>";
+            }
+            echo "</table>";
+                mysqli_close($conn);
+            ?>
         </section> 
         <section class="prawy">
             <h2>Nowe zgłoszenie</h2>
             <ol>
-                <!--skrypt2-->
+            <?php
+            $conn = mysqli_connect('localhost', 'root', '', 'portalzgloszen');
+            $wynik = mysqli_query($conn, "SELECT id, nazwisko FROM personel WHERE id NOT IN (SELECT id_personel FROM rejestr)");
+            while ($wiersz = mysqli_fetch_array($wynik)) {
+                echo "<li>$wiersz[0] $wiersz[1]</li>";
+            }
+            mysqli_close($conn);
+            ?>
             </ol>
             <form action="" method="POST">
                 <label for="">
-                    <input type="" placeholder="Wybierz id osoby z listy:">
-                </label>
-                <label for="">
-                    <input type="number">
+                    <input type="number" placeholder="Wybierz id osoby z listy">
                 </label>
                 <button>Dodaj zgłoszenie</button>
             </form>
